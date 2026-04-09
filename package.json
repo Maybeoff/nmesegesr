@@ -1,0 +1,31 @@
+{
+  "name": "nmesegesr",
+  "version": "1.0.0",
+  "description": "P2P мессенджер без центрального сервера с end-to-end шифрованием",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "build": "pkg . --targets node18-win-x64 --output Nmessenger.exe",
+    "build-win": "pkg . --targets node18-win-x64 --output output/Nmessenger.exe",
+    "build-linux": "pkg . --targets node18-linux-x64 --output output/Nmessenger-linux64",
+    "build-macos": "pkg . --targets node18-macos-x64 --output output/Nmessenger-darwin64",
+    "build-all": "npm run build-win && npm run build-linux && npm run build-macos",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "bin": "index.js",
+  "pkg": {
+    "assets": [
+      "node_modules/**/*"
+    ]
+  },
+  "keywords": ["p2p", "messenger", "encryption", "e2e", "upnp", "decentralized"],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "base-x": "^5.0.1",
+    "nat-upnp": "^1.1.1",
+    "stun": "^2.1.0",
+    "ws": "^8.20.0"
+  }
+}
